@@ -215,19 +215,16 @@ Never stop smiling, never stop being yourself, and never forget that you have a 
 
 Happy Birthday once again, Sneha. Keep shining. 💜
 
-— Your bestie</div>
+— Your Suar</div>
  </div>
 </section>
 <section class="chapter" data-title="The final surprise">
  <div class="content">
-  <div class="eyebrow">Chapter 07 · One last little surprise</div>
-  <h2 class="gradient">Wait... there's more!</h2>
-  <div class="gift" id="gift">🎁</div>
-  <p class="lead" id="finalText">One last gift, reserved for the birthday girl. Ready?</p>
-  <img class="final-photo" id="finalPhoto" alt="Sneha's favourite photo">
-  <div class="actions"><button class="btn" id="giftBtn">Open your final gift 🎁</button><button class="btn secondary" id="replayBtn">↻ Replay our little world</button></div>
-  <div class="memory-quote" id="finalWish">May this new chapter be softer, brighter, funnier, and even more beautiful than you imagined. You deserve the whole sky, Sneha. 💜</div>
-  <p class="script">Keep smiling, keep shining, keep being you. 🫶</p>
+  <div class="eyebrow">Chapter 07 · With love, always</div>
+  <h2 class="gradient">Thank you, Kutti, Darling, Janeman, Sweetheart, Babe,Dilruba, Pagal Aurat ->(Sneha)! 💜</h2>
+  <p class="lead" id="finalText">Thank you for filling my days with laughter, kindness, and memories I’ll always treasure. This little birthday world is just one small way to celebrate how wonderful you are.</p>
+  <div class="actions"><button class="btn secondary" id="replayBtn">↻ Replay your little world</button></div>
+  <div class="memory-quote" id="finalWish">I'm so lucky to have you in my lives. Keep smiling, keep shining, and keep being your lovely, wonderfully you. 🫶</div>
  </div>
 </section>
 </main>
@@ -248,7 +245,7 @@ const count=document.getElementById('chapterCount'),fill=document.getElementById
 function updateProgress(){count.textContent=String(current+1).padStart(2,'0')+' / 07';fill.style.width=((current+1)/7*100)+'%';name.textContent=chapters[current].dataset.title.toUpperCase()}
 function goTo(index){if(busy||index<0||index>=chapters.length||index===current)return;busy=true;const old=chapters[current],next=chapters[index];old.classList.remove('active');old.style.display='none';current=index;next.style.display='flex';next.classList.add('active');updateProgress();if(window.gsap){gsap.fromTo(next,{autoAlpha:0,y:25,scale:.985,filter:'blur(7px)'},{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:.75,ease:'power3.out',onComplete:()=>busy=false})}else{busy=false}}
 document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>goTo(current+1)));
-document.getElementById('replayBtn').addEventListener('click',()=>{document.getElementById('finalPhoto').style.display='none';document.getElementById('giftBtn').disabled=false;document.getElementById('gift').textContent='🎁';document.getElementById('finalText').textContent='One last gift, reserved for the birthday girl. Ready?';goTo(0)});
+document.getElementById('replayBtn').addEventListener('click',()=>goTo(0));
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
 // Decorative starfield
 const sky=document.getElementById('sky');for(let i=0;i<75;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(s)}
@@ -263,8 +260,6 @@ const reasonGrid=document.getElementById('reasonGrid');reasons.forEach((r,i)=>{c
 document.getElementById('photoUpload').addEventListener('change',e=>{const files=[...e.target.files];files.forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);const card=document.createElement('div');card.className='photo';card.style.setProperty('--r',(Math.random()*6-3)+'deg');const img=document.createElement('img');img.src=url;img.alt='Uploaded memory';const cap=document.createElement('small');cap.textContent='A memory to keep ♡';card.append(img,cap);document.getElementById('gallery').appendChild(card)});if(files.length)toast(files.length+' photo(s) added to your gallery')});
 // Letter reveal
 document.getElementById('letterBtn').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('letterBtn').textContent='A little note, just for you 💜'});
-// Final surprise and favourite photo selection
-document.getElementById('giftBtn').addEventListener('click',()=>{const input=document.createElement('input');input.type='file';input.accept='image/*';input.onchange=()=>{if(input.files[0]){const img=document.getElementById('finalPhoto');img.src=URL.createObjectURL(input.files[0]);img.style.display='block'}};input.click();document.getElementById('gift').textContent='💝';launchFireworks(5200);document.getElementById('finalText').textContent='Surprise! You deserve all the happiness in the universe, Sneha. Happy Birthday!';document.getElementById('giftBtn').disabled=true;confetti()});
 // Music: user supplies a permitted audio file; browser requires a gesture
 const audio=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicToggle'),musicUpload=document.getElementById('musicUpload');let musicOn=false;
 musicBtn.addEventListener('click',async()=>{if(!audio.src){musicUpload.click();return}if(musicOn){audio.pause();musicOn=false;musicBtn.textContent='♫ Music off'}else{try{await audio.play();musicOn=true;musicBtn.textContent='♫ Music on'}catch{toast('Tap again to start music')}}});
